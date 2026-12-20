@@ -41,7 +41,16 @@
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* Lenis — smooth scroll on native scroll (recommended styles) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
 body{
   background:var(--cream);
   color:var(--ink);
@@ -641,11 +650,27 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 
 </main>
 
+<script src="lenis.min.js"></script>
 <script>
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var shutProgress = 1;   // hero->dark transition progress: 1 = idle/complete. The shutter drives this from 0 (rest) up as the exit happens.
+
+  /* ════════════════════════════════════
+     LENIS — site-wide smooth scrolling
+     Runs on native scroll, so all existing scroll-driven effects
+     (silk, pin scrub, project deck, word fills, shutter) stay in sync.
+     Honors prefers-reduced-motion automatically.
+     ════════════════════════════════════ */
+  var lenis = null;
+  if(window.Lenis){
+    lenis = new Lenis({
+      autoRaf: true,
+      duration: 1.1,
+      smoothKeyboard: true
+    });
+  }
 
   /* ════════════════════════════════════
      1) HERO — live silk / cloth canvas
@@ -1253,15 +1278,17 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   });
 
   /* ════════════════════════════════════
-     5) SMOOTH SCROLL (data-scroll)
+     5) IN-PAGE ANCHORS — routed through Lenis when present
      ════════════════════════════════════ */
-  document.querySelectorAll("[data-scroll]").forEach(function(a){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener("click", function(e){
       var id = a.getAttribute("href");
-      if(id && id.charAt(0) === "#"){
-        var target = document.querySelector(id);
-        if(target){ e.preventDefault(); target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }
-      }
+      if(!id || id.charAt(0) !== "#" || id.length < 2) return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      if(lenis){ lenis.scrollTo(target); }
+      else { target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }
     });
   });
 
