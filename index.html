@@ -3,13 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ECE9E1">
+<link rel="canonical" href="https://sinankhalid.me/">
 <title>Sinan Khalid — Cybersecurity Student &amp; Full-Stack Builder</title>
 <meta name="description" content="Sinan Khalid is a cybersecurity student at KTU building fast, refined, full-stack products — secure by design. Open to internships and freelance work.">
+<meta property="og:site_name" content="Sinan Khalid">
 <meta property="og:title" content="Sinan Khalid — Software that holds up.">
 <meta property="og:description" content="Cybersecurity student and full-stack builder. Products, mobile apps and security-first engineering — built to survive the real world.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sinankhalid.me/">
+<meta property="og:image" content="https://sinankhalid.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sinan Khalid — Software that holds up. Built by someone who breaks it first.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sinan Khalid — Software that holds up.">
+<meta name="twitter:description" content="Cybersecurity student and full-stack builder. Products, mobile apps and security-first engineering — built to survive the real world.">
+<meta name="twitter:image" content="https://sinankhalid.me/og-image.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sinan Khalid",
+  "url": "https://sinankhalid.me/",
+  "email": "mailto:sinannkhalid@gmail.com",
+  "jobTitle": "Cybersecurity Student & Full-Stack Developer",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "KTU" },
+  "sameAs": [
+    "https://github.com/sinannkhalid-jpg",
+    "https://www.linkedin.com/in/sinan-khalid-06711237b"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -36,6 +62,8 @@
   --paper-soft:rgba(236,233,225,.62);
   --paper-faint:rgba(236,233,225,.26);
   --pad:clamp(20px,4vw,46px);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
   --grot:"Archivo","Helvetica Neue",Helvetica,"Neue Haas Grotesk Text Pro",Arial,-apple-system,BlinkMacSystemFont,sans-serif;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
@@ -56,12 +84,15 @@ body{
   color:var(--ink);
   font-family:var(--grot);
   -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
 }
 ::selection{background:var(--ink);color:var(--cream)}
 .on-dark ::selection{background:var(--cream);color:var(--ink)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+a,button,summary{touch-action:manipulation}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 
@@ -84,8 +115,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tex
 }
 .on-dark .mono-label{color:var(--paper-faint)}
 .on-dark .label-row{border-bottom-color:rgba(236,233,225,.16)}
-.arrow{font-style:normal;display:inline-block;transition:transform .25s ease}
-a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
+.arrow{font-style:normal;display:inline-block;transition:transform .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
+}
 
 /* word-fill (scroll-scrubbed) */
 .w{color:rgba(23,21,18,.14);transition:color .4s ease}
@@ -114,12 +147,14 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 .hero-hook{
   font-size:clamp(26px,3.3vw,42px);
   line-height:1.08;letter-spacing:-.032em;font-weight:800;color:var(--ink);
+  text-wrap:balance;
 }
 .hero-hook span{display:block}
 .hero-hook span:last-child{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.02em}
 .hero-body{
   margin-top:22px;max-width:470px;
   font-size:clamp(14px,1.2vw,16px);line-height:1.62;color:var(--ink-soft);
+  text-wrap:pretty;
 }
 .hero-meta{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 var(--pad) clamp(30px,4.4svh,48px)}
 @media (max-height:640px){
@@ -128,13 +163,28 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   .meta-row{padding-top:8px}
   .hero-copy{padding-top:0}
 }
-.meta-row{display:flex;align-items:center;gap:18px;border-top:1px solid rgba(23,21,18,.32);padding-top:14px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;border-top:1px solid rgba(23,21,18,.32);padding-top:14px}
+.meta-status{display:inline-flex;align-items:center;gap:8px;color:var(--ink-soft)}
+.status-dot{position:relative;flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#3D7A57}
+.status-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3D7A57}
 .hero-name{
   font-size:120px; /* sized by JS to the full measure — edge to edge, reference geometry */
   font-family:var(--serif);font-weight:400;letter-spacing:-.038em;white-space:nowrap;
   line-height:.84;color:var(--ink);
   margin:4px 0 0 -0.030em;
   transform:translateY(0);
+}
+@keyframes silkFade{from{opacity:0}to{opacity:1}}
+@keyframes heroRise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes statusPing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .hero .silk{animation:silkFade 1.4s ease both}
+  .hero-hook,.hero-body,.meta-row,.hero-name{animation:heroRise .7s var(--ease-out) both}
+  .hero-hook{animation-delay:.05s}
+  .hero-body{animation-delay:.16s}
+  .meta-row{animation-delay:.28s}
+  .hero-name{animation-delay:.34s}
+  .status-dot::after{animation:statusPing 2.6s var(--ease-out) infinite}
 }
 
 /* ════════════════════════════
@@ -200,6 +250,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 .statement-big{
   font-size:clamp(32px,5.5vw,74px);font-weight:800;
   letter-spacing:-.032em;line-height:1.05;max-width:1250px;
+  text-wrap:balance;
 }
 .statement-two{
   display:grid;grid-template-columns:1.25fr .75fr;
@@ -207,7 +258,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   text-align:left;
 }
 .statement-two .statement-big{font-size:clamp(30px,4.7vw,64px);text-align:left}
-.stmt-body{font-size:15px;line-height:1.7;color:var(--paper-soft);max-width:410px;justify-self:end}
+.stmt-body{font-size:15px;line-height:1.7;color:var(--paper-soft);max-width:410px;justify-self:end;text-wrap:pretty}
 .statement-two-wrap{min-height:60svh;text-align:left;align-items:stretch}
 
 /* ════════════════════════════
@@ -256,28 +307,33 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 .card-frame img.card-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   filter:sepia(.08) saturate(.92) contrast(.98);
-  transition:filter .45s ease;
+  transition:filter .45s ease,scale .6s var(--ease-out);
 }
 
 .view-pill{
   position:absolute;z-index:2;pointer-events:none;
   left:50%;top:50%;
+  translate:calc(-50% + var(--dx,0px)) calc(-50% + var(--dy,0px));
+  scale:.86;
   background:#141210;color:#F1EEE6;
   font-size:12.5px;font-weight:600;letter-spacing:-.01em;
   border-radius:6px;padding:10px 16px;white-space:nowrap;
-  opacity:0;transform:translate(-50%,-50%) scale(.8);
-  transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1);
+  opacity:0;
+  transition:opacity .2s ease,scale .22s var(--ease-out);
   box-shadow:0 8px 28px rgba(20,18,16,.35);
   display:inline-flex;align-items:center;gap:7px;
 }
-.card-frame:hover .view-pill{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (hover:hover) and (pointer:fine){
+  .card-frame:hover .view-pill{opacity:1;scale:1}
+  .card-frame:hover img.card-img{filter:sepia(.02) saturate(1) contrast(1);scale:1.045}
+}
 
 /* caption travels with the card */
-.card-cap{display:block;text-align:center;padding-top:15px;pointer-events:none;transition:opacity .18s linear}
+.card-cap{display:block;text-align:center;padding-top:15px;pointer-events:none;transition:opacity .2s ease}
 .work-cap-name{display:block;font-weight:800;letter-spacing:-.03em;line-height:1.05;
   font-size:clamp(17px,1.7vw,21px);color:var(--stone-ink)}
 .work-cap-desc{display:block;margin:5px auto 0;max-width:34ch;
-  font-size:12px;line-height:1.5;color:rgba(23,21,18,.62)}
+  font-size:12px;line-height:1.5;color:rgba(23,21,18,.62);text-wrap:pretty}
 
 
 .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -311,12 +367,16 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   gap:clamp(16px,3vw,52px);align-items:baseline;
   padding:clamp(22px,3.4vh,38px) clamp(8px,1.2vw,18px);
   border-top:1px solid rgba(236,233,225,.13);
-  transition:background .3s ease;
+  transition:background .25s ease;
 }
-.service-row:hover{background:var(--dark-2)}
-.service-idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--paper-faint)}
-.service-name{display:block;font-size:clamp(23px,2.9vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:var(--paper)}
-.service-desc{display:block;margin-top:12px;max-width:62ch;font-size:14.5px;line-height:1.7;color:var(--paper-soft)}
+@media (hover:hover) and (pointer:fine){
+  .service-row:hover{background:var(--dark-2)}
+  .service-row:hover .service-idx{color:var(--paper-soft)}
+  .service-row:hover .service-name{translate:6px 0}
+}
+.service-idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--paper-faint);transition:color .25s ease}
+.service-name{display:block;font-size:clamp(23px,2.9vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:var(--paper);transition:translate .3s var(--ease-out)}
+.service-desc{display:block;margin-top:12px;max-width:62ch;font-size:14.5px;line-height:1.7;color:var(--paper-soft);text-wrap:pretty}
 
 /* ════════════════════════════
    FAQ (dark)
@@ -334,27 +394,44 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   font-size:clamp(42px,7vw,102px);font-weight:800;letter-spacing:-.04em;line-height:.98;
   margin:0 0 clamp(40px,6vh,72px);color:var(--paper);
 }
-.services-h > span{display:block}
-.faq-h > span{display:block}
+.services-h > span{display:block;text-wrap:balance}
+.faq-h > span{display:block;text-wrap:balance}
 .faq-list{max-width:1020px}
 .faq-item{border-bottom:1px solid rgba(236,233,225,.14)}
 .faq-item:first-child{border-top:1px solid rgba(236,233,225,.14)}
 .faq-q{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:28px;
   padding:22px 18px;border-radius:4px;transition:background .25s ease;
+  list-style:none;cursor:pointer;
+  font-size:clamp(15px,1.45vw,19px);font-weight:600;letter-spacing:-.015em;color:var(--paper);
 }
-.faq-q:hover{background:var(--dark-2)}
-.faq-q h3{font-size:clamp(15px,1.45vw,19px);font-weight:600;letter-spacing:-.015em;color:var(--paper)}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::marker{content:""}
+@media (hover:hover) and (pointer:fine){
+  .faq-q:hover{background:var(--dark-2)}
+}
 .faq-icon{flex:0 0 auto;width:34px;height:34px;position:relative}
 .faq-icon::before,.faq-icon::after{
   content:"";position:absolute;background:var(--paper);
-  top:50%;left:50%;transition:transform .35s ease;
+  top:50%;left:50%;transition:transform .3s var(--ease-out);
 }
 .faq-icon::before{width:15px;height:1.6px;transform:translate(-50%,-50%)}
 .faq-icon::after{width:1.6px;height:15px;transform:translate(-50%,-50%)}
-.faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg) scaleY(0)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1)}
-.faq-a p{padding:2px 18px 24px;max-width:760px;font-size:15px;line-height:1.7;color:var(--paper-soft)}
+.faq-item[open] .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg) scaleY(0)}
+/* native disclosure: animate to intrinsic height with interpolate-size,
+   deferring content-visibility: hidden until the collapse completes */
+.faq-item::details-content{
+  interpolate-size:allow-keywords;
+  overflow:clip;contain:layout;
+}
+.faq-item:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion:no-preference){
+  .faq-item::details-content{
+    transition:block-size .4s var(--ease-out),content-visibility .4s,display .4s;
+    transition-behavior:allow-discrete;
+  }
+}
+.faq-a p{padding:2px 18px 24px;max-width:760px;font-size:15px;line-height:1.7;color:var(--paper-soft);text-wrap:pretty}
 .faq-cta{margin-top:clamp(44px,6vh,72px)}
 .faq-cta strong{display:block;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--paper)}
 .faq-cta em{display:block;font-style:normal;font-size:clamp(20px,2.3vw,32px);font-weight:650;letter-spacing:-.025em;color:var(--paper-faint);margin:4px 0 24px}
@@ -362,9 +439,13 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   display:inline-flex;align-items:center;gap:10px;
   background:var(--paper);color:var(--dark);
   font-size:14px;font-weight:700;letter-spacing:-.01em;
-  border-radius:7px;padding:13px 24px;transition:transform .2s ease;
+  border-radius:7px;padding:13px 24px;
+  transition:transform .16s var(--ease-out),background .2s ease,box-shadow .2s ease;
 }
-.pill-btn:hover{transform:translateY(-2px)}
+@media (hover:hover) and (pointer:fine){
+  .pill-btn:hover{transform:translateY(-2px);background:#F7F4EC;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+}
+.pill-btn:active{transform:translateY(0) scale(.97)}
 
 /* ════════════════════════════
    FOOTER (cream)
@@ -374,7 +455,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   max-width:1440px;margin:0 auto clamp(44px,6vh,80px);
   display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(28px,4vw,60px);
 }
-.foot-col h4{
+.foot-col h3{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;
   text-transform:uppercase;color:var(--paper-faint);
   border-top:1px solid rgba(236,233,225,.16);padding-top:16px;margin-bottom:20px;
@@ -382,9 +463,13 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 .foot-link{
   display:block;width:max-content;
   font-size:clamp(19px,2.2vw,29px);font-weight:700;letter-spacing:-.025em;
-  color:var(--paper);padding:3px 0;transition:color .25s ease;
+  color:var(--paper);padding:3px 0;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
+  transition:background-size .3s var(--ease-out);
 }
-.foot-link:hover{color:var(--paper-soft)}
+@media (hover:hover) and (pointer:fine){
+  .foot-link:hover{background-size:100% 1px}
+}
 .foot-link .arrow{font-size:.72em;vertical-align:super}
 .foot-bottom{
   max-width:1440px;margin:0 auto;
@@ -438,15 +523,16 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   <section class="hero" aria-label="Sinan Khalid — intro">
     <canvas class="silk" id="silk" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <h2 class="hero-hook">
+      <h1 class="hero-hook">
         <span>Software that holds up.</span>
         <span>Built by someone who breaks it first.</span>
-      </h2>
+      </h1>
       <p class="hero-body">I&rsquo;m Sinan — a cybersecurity student at KTU who ships full-stack products: web apps, mobile tools and offensive-minded security work, done fast, refined and built to survive the real world. Open to internships and freelance.</p>
     </div>
     <div class="hero-meta">
       <div class="meta-row">
         <span class="mono-label">Cybersecurity student based in Kerala, India</span>
+        <span class="mono-label meta-status"><span class="status-dot" aria-hidden="true"></span>Open to internships + freelance</span>
       </div>
       <p class="hero-name" aria-hidden="true">sinan khalid</p>
     </div>
@@ -475,13 +561,13 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   <!-- ══════════ SELECTED PROJECTS — pinned scroll-scrubbed deck ══════════ -->
   <section class="work flow" id="work" data-nav-label="Selected projects" data-theme="light" data-prev="light" aria-label="Selected projects" style="--blend:var(--cream)">
     <div class="work-stage">
-      <p class="work-label" aria-hidden="true">Selected Projects<sup>{03}</sup></p>
+      <h2 class="work-label">Selected Projects<sup aria-hidden="true">{01}</sup></h2>
 
       <div class="work-deck" id="workDeck">
 
         <a class="work-card" href="https://hello-you-ruddy.vercel.app" target="_blank" rel="noopener" aria-label="Hello You — OSINT platform, open project">
           <span class="card-frame">
-            <img class="card-img" src="images/project-helloyou-portrait.png" alt="Hello You cover — cyber intelligence for investigations using publicly available data, laptop showing the OSINT platform" loading="eager">
+            <img class="card-img" src="images/project-helloyou-portrait.webp" srcset="images/project-helloyou-portrait-480.webp 480w, images/project-helloyou-portrait.webp 941w" sizes="(max-width: 900px) 240px, 350px" width="941" height="1672" alt="Hello You cover — cyber intelligence for investigations using publicly available data, laptop showing the OSINT platform" loading="lazy" decoding="async">
             <span class="view-pill">View site <i class="arrow">&#8599;</i></span>
           </span>
           <span class="card-cap">
@@ -492,7 +578,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 
         <a class="work-card" href="https://pramply.vercel.app" target="_blank" rel="noopener" aria-label="Pramply — SaaS platform, open project">
           <span class="card-frame">
-            <img class="card-img" src="images/project-pramply-portrait.png" alt="Pramply cover — lead-to-invoice cockpit for freelancers, laptop showing the invoice dashboard" loading="lazy">
+            <img class="card-img" src="images/project-pramply-portrait.webp" srcset="images/project-pramply-portrait-480.webp 480w, images/project-pramply-portrait.webp 941w" sizes="(max-width: 900px) 240px, 350px" width="941" height="1672" alt="Pramply cover — lead-to-invoice cockpit for freelancers, laptop showing the invoice dashboard" loading="lazy" decoding="async">
             <span class="view-pill">View site <i class="arrow">&#8599;</i></span>
           </span>
           <span class="card-cap">
@@ -503,7 +589,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 
         <a class="work-card" href="https://venue-app-bice.vercel.app/" target="_blank" rel="noopener" aria-label="VenueBook — Event Management Platform, open project">
           <span class="card-frame">
-            <img class="card-img" src="images/project-venue-portrait.png" alt="VenueBook cover — event management platform, venue search and live seat selection on two phones" loading="lazy">
+            <img class="card-img" src="images/project-venue-portrait.webp" srcset="images/project-venue-portrait-480.webp 480w, images/project-venue-portrait.webp 941w" sizes="(max-width: 900px) 240px, 350px" width="941" height="1672" alt="VenueBook cover — event management platform, venue search and live seat selection on two phones" loading="lazy" decoding="async">
             <span class="view-pill">View site <i class="arrow">&#8599;</i></span>
           </span>
           <span class="card-cap">
@@ -551,65 +637,47 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 
       <div class="faq-list" id="faqList">
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
-            <h3>Do you take on work alongside college?</h3>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+        <details class="faq-item" open>
+          <summary class="faq-q">Do you take on work alongside college?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
             <p>Yes — selectively. Internships and the right freelance builds: MVPs, security audits, internal tools and small products that need someone who cares more than they charge. If it&rsquo;s interesting and honest work, I&rsquo;m in.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
-            <h3>What does a security review actually cover?</h3>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+        <details class="faq-item">
+          <summary class="faq-q">What does a security review actually cover?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
             <p>Threat modelling, dependency and secret scanning, configuration review, an OWASP Top-10 pass and a written report with prioritised, plain-English fixes. No 40-page PDFs full of fear — just a clear list of what to fix and why.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
-            <h3>Can you ship the whole thing, not just harden it?</h3>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+        <details class="faq-item">
+          <summary class="faq-q">Can you ship the whole thing, not just harden it?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
             <p>That&rsquo;s the point. Design to deploy — web apps, mobile prototypes, and the API, database and auth behind them, all built security-first from line one instead of patched on at the end.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
-            <h3>What&rsquo;s your process on a new project?</h3>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+        <details class="faq-item">
+          <summary class="faq-q">What&rsquo;s your process on a new project?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
             <p>A short call to scope it, a clear plan with deliverables and a price, then steady async updates over email or WhatsApp. You&rsquo;ll never sit there wondering where things stand.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
-            <h3>How much does a project cost?</h3>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+        <details class="faq-item">
+          <summary class="faq-q">How much does a project cost?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
             <p>A quick audit and a full product are very different conversations. Scope it together on a call and I&rsquo;ll give you a straight number — not a sales pitch, and no invoice surprises at the end.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
-            <h3>What do you build with?</h3>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+        <details class="faq-item">
+          <summary class="faq-q">What do you build with?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
             <p>Next.js, React, React Native and TypeScript up front; Python/FastAPI, Node and Supabase or Firebase behind it; AWS, Docker and Linux under the hood — plus Wireshark, Nmap and Burp Suite for the offensive side of the house.</p>
           </div>
-        </div>
+        </details>
 
       </div>
 
@@ -625,18 +693,18 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
   <footer class="footer flow on-dark" style="--blend:transparent" aria-label="Footer">
     <div class="foot-grid">
       <div class="foot-col">
-        <h4>Navigation</h4>
+        <h3>Navigation</h3>
         <a class="foot-link" href="#work" data-scroll>Work <i class="arrow">&#8599;</i></a>
         <a class="foot-link" href="#services" data-scroll>What I do <i class="arrow">&#8599;</i></a>
         <a class="foot-link" href="#top" data-scroll>Back to top <i class="arrow">&#8593;</i></a>
       </div>
       <div class="foot-col">
-        <h4>Social</h4>
+        <h3>Social</h3>
         <a class="foot-link" href="https://github.com/sinannkhalid-jpg" target="_blank" rel="noopener">GitHub <i class="arrow">&#8599;</i></a>
         <a class="foot-link" href="https://www.linkedin.com/in/sinan-khalid-06711237b" target="_blank" rel="noopener">LinkedIn <i class="arrow">&#8599;</i></a>
       </div>
       <div class="foot-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <a class="foot-link" href="mailto:sinannkhalid@gmail.com?subject=Hello%20Sinan">Email me <i class="arrow">&#8599;</i></a>
       </div>
     </div>
@@ -664,7 +732,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
      Honors prefers-reduced-motion automatically.
      ════════════════════════════════════ */
   var lenis = null;
-  if(window.Lenis){
+  if(window.Lenis && !reduced){
     lenis = new Lenis({
       autoRaf: true,
       duration: 1.1,
@@ -943,6 +1011,8 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
       // active card flips halfway through each transition
       var active = Math.min(N - 1, Math.max(0, Math.floor(f + 0.22)));
       if(active !== lastIdx){
+        var sup = labelEl ? labelEl.querySelector("sup") : null;
+        if(sup) sup.textContent = "{0" + (active + 1) + "}";
         lastIdx = active;
       }
       // hand-off: fade the furniture out as the last card exits
@@ -1300,35 +1370,29 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
     if(!pill) return;
     var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
     if(!fine) return;
-    frame.addEventListener("mousemove", function(e){
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active = false;
+    function render(){
+      raf = 0;
+      var k = reduced ? 1 : 0.22;
+      cx += (tx - cx) * k;
+      cy += (ty - cy) * k;
+      pill.style.setProperty("--dx", cx.toFixed(1) + "px");
+      pill.style.setProperty("--dy", cy.toFixed(1) + "px");
+      if(active || Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) raf = requestAnimationFrame(render);
+    }
+    function kick(){ if(!raf) raf = requestAnimationFrame(render); }
+    frame.addEventListener("pointermove", function(e){
       var r = frame.getBoundingClientRect();
-      pill.style.left = (e.clientX - r.left) + "px";
-      pill.style.top = (e.clientY - r.top) + "px";
-    });
+      tx = e.clientX - r.left - r.width / 2;
+      ty = e.clientY - r.top - r.height / 2;
+      active = true;
+      kick();
+    }, { passive:true });
+    frame.addEventListener("pointerleave", function(){ active = false; kick(); });
   });
 
   /* ════════════════════════════════════
-     8) FAQ accordion
-     ════════════════════════════════════ */
-  document.querySelectorAll(".faq-item").forEach(function(item){
-    var btn = item.querySelector(".faq-q");
-    var panel = item.querySelector(".faq-a");
-    btn.addEventListener("click", function(){
-      var open = item.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
-    });
-  });
-  var firstFaq = document.querySelector(".faq-item");
-  if(firstFaq){
-    firstFaq.classList.add("open");
-    firstFaq.querySelector(".faq-q").setAttribute("aria-expanded","true");
-    var p = firstFaq.querySelector(".faq-a");
-    requestAnimationFrame(function(){ p.style.maxHeight = p.scrollHeight + "px"; });
-  }
-
-  /* ════════════════════════════════════
-     9) Footer year
+     7) Footer year
      ════════════════════════════════════ */
   var yr = document.getElementById("yr");
   if(yr) yr.textContent = String(new Date().getFullYear());
